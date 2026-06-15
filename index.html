@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달콤오븐 - 홈베이킹 레시피 사전</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- Header Section -->
+    <header>
+      <div class="logo" id="logo-btn" style="cursor: pointer;">
+        <span class="logo-icon">👩‍🍳</span>
+        <div class="logo-text">
+          <h1>달콤오븐</h1>
+          <p>Sweet Oven Recipe Dictionary</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" id="theme-toggle" title="다크 모드 전환" aria-label="다크 모드 전환">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <!-- Favorites Sidebar Toggle Button -->
+        <button class="favorites-toggle-btn" id="favorites-toggle" title="즐겨찾기 보관함" aria-label="즐겨찾기 보관함">
+          <i class="fa-solid fa-heart"></i>
+          <span class="fav-count" id="fav-count">0</span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Search & Filters -->
+    <section class="search-section">
+      <div class="search-bar-container">
+        <input type="text" class="search-input" id="search-input" placeholder="어떤 빵이나 과자를 만들고 싶으신가요? (예: 소금빵, 초코칩)" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <button class="clear-btn" id="clear-search-btn" title="검색어 지우기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-category="all">전체보기 ✨</button>
+        <button class="filter-tab" data-category="bread">빵 🍞</button>
+        <button class="filter-tab" data-category="cookie">과자/쿠키 🍪</button>
+        <button class="filter-tab" data-category="dessert">디저트 🍰</button>
+      </div>
+    </section>
+    
+    <!-- Recipe Gallery -->
+    <main>
+      <h2 class="recipe-section-title" id="section-title">
+        <i class="fa-solid fa-cookie-bite"></i> 전체 레시피
+      </h2>
+      <div class="recipe-grid" id="recipe-grid">
+        <!-- Cards will be dynamically inserted here via JS -->
+      </div>
+    </main>
+    
+  </div>
+
+  <!-- Detailed Recipe Modal -->
+  <div class="modal-overlay" id="recipe-modal">
+    <div class="modal-container">
+      
+      <div class="modal-header-img" id="modal-header-img">
+        <!-- Will show food emoji -->
+        <button class="modal-close-btn" id="modal-close" title="닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="modal-body" id="modal-body">
+        <!-- Recipe details will be rendered here dynamically -->
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Floating Active Baking Timer Widget -->
+  <div class="timer-widget" id="timer-widget">
+    <div class="timer-info">
+      <span class="timer-title" id="timer-label">소금빵 - 반죽 1단계</span>
+      <span class="timer-time" id="timer-display">00:00</span>
+    </div>
+    <div class="timer-controls">
+      <button class="timer-btn" id="timer-play-pause" title="시작/일시정지"><i class="fa-solid fa-play"></i></button>
+      <button class="timer-btn" id="timer-stop" title="타이머 정지"><i class="fa-solid fa-square"></i></button>
+    </div>
+    <button class="timer-close" id="timer-close-btn" title="닫기"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Favorites Sliding Panel -->
+  <div class="favorites-panel" id="favorites-panel">
+    <div class="fav-header">
+      <h2 class="fav-title"><i class="fa-solid fa-heart" style="color: #e04a4a;"></i> 즐겨찾기 보관함</h2>
+      <button class="fav-close-btn" id="fav-panel-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="fav-list" id="fav-list">
+      <!-- Favorited items will be rendered here -->
+    </div>
+  </div>
+
+  <!-- Audio Element for Timer Done Alert -->
+  <audio id="timer-alarm" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-120.wav" preload="auto"></audio>
+
+  <!-- JS Files -->
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
